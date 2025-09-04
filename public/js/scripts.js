@@ -38,6 +38,10 @@ var signatures = [];
 				// Canvas init
 				var signature = new SignaturePad(canvas, options);
 
+				signature.addEventListener('afterUpdateStroke', function(){
+					sigObj.change();
+				})
+
 				// Push field elements into global variable
 				var sigObj = new Wpcf7Signature(signature, canvas, input, options);
 				signatures.push(sigObj);
